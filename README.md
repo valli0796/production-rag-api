@@ -1,5 +1,7 @@
 1.TITLE:Production RAG API
 
+![Production RAG API CI](https://github.com/valli0796/production-rag-api/actions/workflows/ci.yml/badge.svg)
+
 A production-oriented Retrieval-Augmented Generation (RAG) system built using FastAPI, ChromaDB, Sentence Transformers, Ollama, and Redis.
 
 The system allows users to upload PDF documents, retrieve relevant information, and generate context-aware answers using a local LLM.
