@@ -115,3 +115,7 @@ This project demonstrates practical implementation of RAG pipelines, semantic re
 11.Author
 
 GitHub: https://github.com/valli0796
+
+12.System Architecture
+
+![Production RAG API Architecture](docs/images/architecture.png)
