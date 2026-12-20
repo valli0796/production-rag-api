@@ -1,0 +1,96 @@
+
+[
+  {
+    "test_id": "RAG001",
+    "question": "What is Retrieval Augmented Generation?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["retrieval", "Large Language Model", "external knowledge"],
+    "expected_answer": "Retrieval Augmented Generation (RAG) combines information retrieval with text generation. It retrieves relevant passages from an external knowledge source and supplies them to a Large Language Model as context to generate more accurate and relevant answers.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3"]
+  },
+  {
+    "test_id": "RAG002",
+    "question": "What are the three types of machine learning?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["supervised", "unsupervised", "reinforcement"],
+    "expected_answer": "The three main types of machine learning are supervised learning, unsupervised learning, and reinforcement learning.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_1"]
+  },
+  {
+    "test_id": "RAG003",
+    "question": "Name three vector database technologies mentioned in the document.",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["ChromaDB", "FAISS", "Qdrant"],
+    "expected_answer": "The three vector database technologies mentioned in the document are ChromaDB, FAISS, and Qdrant.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"]
+  },
+  {
+    "test_id": "RAG004",
+    "question": "What is the purpose of chunking in a RAG system?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["chunks", "documents", "retrieval"],
+    "expected_answer": "Chunking divides documents into smaller, manageable and often overlapping text sections. These chunks are converted into embeddings and stored in a vector database, making relevant information easier to retrieve for a user's question.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5"]
+  },
+  {
+    "test_id": "RAG005",
+    "question": "What are embeddings in a RAG system?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["vectors", "numerical", "meaning"],
+    "expected_answer": "Embeddings are numerical vector representations of text that capture semantic meaning. They allow a RAG system to compare text and retrieve relevant information using similarity search.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"]
+  },
+  {
+    "test_id": "RAG006",
+    "question": "What evaluation metrics are used to evaluate a RAG system?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["Recall@k", "MRR", "faithfulness", "answer relevance"],
+    "expected_answer": "The RAG evaluation metrics include Recall@k, Mean Reciprocal Rank (MRR), faithfulness, and answer relevance. Recall@k measures whether relevant passages appear in the top retrieved results. MRR evaluates the ranking of the first relevant result. Faithfulness checks whether answers are supported by retrieved context, while answer relevance checks whether the response addresses the user's question.",
+    "relevant_chunk_ids": [
+      "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5",
+      "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6"
+    ]
+  },
+  {
+    "test_id": "RAG007",
+    "question": "Which technologies are mentioned for building a production RAG system?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["FastAPI", "Redis", "Docker", "GitHub Actions"],
+    "expected_answer": "The production RAG technology stack mentioned in the document includes FastAPI for API development, Redis for caching, Docker for containerization, and GitHub Actions for continuous integration and deployment.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6"]
+  },
+  {
+    "test_id": "RAG008",
+    "question": "What should a RAG system do when it does not have sufficient evidence to answer a question?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["does not have sufficient evidence", "appropriate refusal"],
+    "expected_answer": "When a RAG system does not have sufficient evidence to answer a question, it should return an appropriate refusal instead of inventing information or guessing.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3"]
+  },
+  {
+    "test_id": "RAG009",
+    "question": "What is the purpose of a vector database in a RAG system?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["embeddings", "store", "retrieval"],
+    "expected_answer": "A vector database stores and manages vector embeddings of text passages. It enables similarity searches to retrieve relevant passages based on a user's query, providing useful context for the language model.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"]
+  },
+  {
+    "test_id": "RAG010",
+    "question": "What are the main components of a basic RAG workflow?",
+    "document_id": "e8e60bbb-d6a0-4762-a19e-05b2dc85e997",
+    "expected_behavior": "complete_answer",
+    "expected_keywords": ["documents", "chunks", "embeddings", "retrieve relevant chunks", "LLM"],
+    "expected_answer": "The basic RAG workflow has eight steps: 1. Load source documents. 2. Extract and clean text while preserving metadata. 3. Split text into overlapping chunks. 4. Convert chunks into vector embeddings. 5. Store embeddings and metadata in a vector database. 6. Convert the user's question into an embedding and retrieve relevant chunks. 7. Place retrieved context into a prompt and ask the LLM to answer. 8. Return the answer with source information and an appropriate refusal when evidence is insufficient.",
+    "relevant_chunk_ids": ["e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3"]
+  }
+]

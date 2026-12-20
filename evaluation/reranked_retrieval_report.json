@@ -1,0 +1,183 @@
+{
+    "evaluation_method": "optimized_cross_encoder_reranking",
+    "top_k": 5,
+    "summary": {
+        "total_tests": 10,
+        "average_recall_at_5": 1.0,
+        "mean_reciprocal_rank": 0.825,
+        "average_hit_rate_at_5": 1.0
+    },
+    "results": [
+        {
+            "test_id": "RAG001",
+            "question": "What is Retrieval Augmented Generation?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_2",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG002",
+            "question": "What are the three types of machine learning?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_1",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_7",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_0",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_2",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_1"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG003",
+            "question": "Name three vector database technologies mentioned in the document.",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_7",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_8",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_1"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG004",
+            "question": "What is the purpose of chunking in a RAG system?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_0",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_8",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG005",
+            "question": "What are embeddings in a RAG system?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_8",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 0.5,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG006",
+            "question": "What evaluation metrics are used to evaluate a RAG system?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_7",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_8",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_0"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG007",
+            "question": "Which technologies are mentioned for building a production RAG system?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_8",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_7",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_0",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 0.25,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG008",
+            "question": "What should a RAG system do when it does not have sufficient evidence to answer a question?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_8",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_5",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG009",
+            "question": "What is the purpose of a vector database in a RAG system?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_8",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_7",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_0"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_4"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 0.5,
+            "hit_rate_at_5": 1.0
+        },
+        {
+            "test_id": "RAG010",
+            "question": "What are the main components of a basic RAG workflow?",
+            "retrieved_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_8",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_7",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_6",
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_0"
+            ],
+            "relevant_chunk_ids": [
+                "e8e60bbb-d6a0-4762-a19e-05b2dc85e997_3"
+            ],
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "hit_rate_at_5": 1.0
+        }
+    ]
+}

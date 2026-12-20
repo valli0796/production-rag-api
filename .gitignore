@@ -1,0 +1,35 @@
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.*
+
+# Database and vector storage
+chroma_db/
+*.db
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Temporary test PDFs
+fake_test.pdf
+large_test.pdf
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Build files
+dist/
+build/

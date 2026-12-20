@@ -1,0 +1,35 @@
+{
+    "benchmark": "retrieval_and_reranking",
+    "top_k": 5,
+    "summary": {
+        "total_requests": 20,
+        "average_latency_ms": 411.32,
+        "median_latency_ms": 381.16,
+        "p50_latency_ms": 383.74,
+        "p95_latency_ms": 498.46,
+        "maximum_latency_ms": 509.33,
+        "minimum_latency_ms": 357.66
+    },
+    "individual_latencies_ms": [
+        509.33,
+        498.14,
+        475.36,
+        440.8,
+        445.65,
+        441.25,
+        442.47,
+        498.46,
+        426.29,
+        383.74,
+        358.59,
+        378.59,
+        369.65,
+        365.48,
+        367.27,
+        357.66,
+        362.48,
+        372.28,
+        367.77,
+        365.03
+    ]
+}

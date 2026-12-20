@@ -1,0 +1,175 @@
+{
+    "benchmark": "component_level_rag_performance",
+    "total_requests": 10,
+    "successful_requests": 10,
+    "failed_requests": 0,
+    "success_rate_percent": 100.0,
+    "average_llm_percentage": 97.69,
+    "summary": {
+        "embedding_time_ms": {
+            "average": 34.97,
+            "p50": 23.77,
+            "p95": 112.43,
+            "minimum": 14.8,
+            "maximum": 112.43
+        },
+        "vector_search_time_ms": {
+            "average": 14.52,
+            "p50": 4.54,
+            "p95": 103.98,
+            "minimum": 3.11,
+            "maximum": 103.98
+        },
+        "reranking_time_ms": {
+            "average": 426.72,
+            "p50": 436.96,
+            "p95": 449.69,
+            "minimum": 380.99,
+            "maximum": 449.69
+        },
+        "llm_generation_time_ms": {
+            "average": 32250.02,
+            "p50": 33231.24,
+            "p95": 42676.9,
+            "minimum": 20060.41,
+            "maximum": 42676.9
+        },
+        "total_retrieval_time_ms": {
+            "average": 476.21,
+            "p50": 471.29,
+            "p95": 654.36,
+            "minimum": 400.04,
+            "maximum": 654.36
+        },
+        "total_api_processing_time_ms": {
+            "average": 33012.43,
+            "p50": 33631.81,
+            "p95": 44264.57,
+            "minimum": 20524.31,
+            "maximum": 44264.57
+        }
+    },
+    "results": [
+        {
+            "run": 1,
+            "question": "What is Retrieval Augmented Generation?",
+            "performance": {
+                "embedding_time_ms": 112.43,
+                "vector_search_time_ms": 103.98,
+                "reranking_time_ms": 437.95,
+                "total_retrieval_time_ms": 654.36,
+                "llm_generation_time_ms": 40752.67,
+                "total_api_processing_time_ms": 44264.57
+            }
+        },
+        {
+            "run": 2,
+            "question": "Explain supervised, unsupervised and reinforcement learning.",
+            "performance": {
+                "embedding_time_ms": 28.63,
+                "vector_search_time_ms": 4.69,
+                "reranking_time_ms": 443.13,
+                "total_retrieval_time_ms": 476.45,
+                "llm_generation_time_ms": 41161.81,
+                "total_api_processing_time_ms": 41639.13
+            }
+        },
+        {
+            "run": 3,
+            "question": "Which vector databases are mentioned in the document?",
+            "performance": {
+                "embedding_time_ms": 41.86,
+                "vector_search_time_ms": 5.17,
+                "reranking_time_ms": 424.26,
+                "total_retrieval_time_ms": 471.29,
+                "llm_generation_time_ms": 24675.0,
+                "total_api_processing_time_ms": 25146.71
+            }
+        },
+        {
+            "run": 4,
+            "question": "Why is text chunking important in RAG?",
+            "performance": {
+                "embedding_time_ms": 39.95,
+                "vector_search_time_ms": 7.27,
+                "reranking_time_ms": 442.17,
+                "total_retrieval_time_ms": 489.39,
+                "llm_generation_time_ms": 38518.21,
+                "total_api_processing_time_ms": 39008.02
+            }
+        },
+        {
+            "run": 5,
+            "question": "What are embeddings in machine learning?",
+            "performance": {
+                "embedding_time_ms": 15.75,
+                "vector_search_time_ms": 4.54,
+                "reranking_time_ms": 402.19,
+                "total_retrieval_time_ms": 422.48,
+                "llm_generation_time_ms": 26305.54,
+                "total_api_processing_time_ms": 26728.36
+            }
+        },
+        {
+            "run": 6,
+            "question": "Explain RAG evaluation metrics.",
+            "performance": {
+                "embedding_time_ms": 23.77,
+                "vector_search_time_ms": 3.11,
+                "reranking_time_ms": 449.69,
+                "total_retrieval_time_ms": 476.57,
+                "llm_generation_time_ms": 42676.9,
+                "total_api_processing_time_ms": 43153.9
+            }
+        },
+        {
+            "run": 7,
+            "question": "What tools are used in production RAG systems?",
+            "performance": {
+                "embedding_time_ms": 30.05,
+                "vector_search_time_ms": 3.89,
+                "reranking_time_ms": 440.11,
+                "total_retrieval_time_ms": 474.05,
+                "llm_generation_time_ms": 34871.4,
+                "total_api_processing_time_ms": 35345.92
+            }
+        },
+        {
+            "run": 8,
+            "question": "What should a RAG system do when evidence is insufficient?",
+            "performance": {
+                "embedding_time_ms": 21.7,
+                "vector_search_time_ms": 4.7,
+                "reranking_time_ms": 436.96,
+                "total_retrieval_time_ms": 463.36,
+                "llm_generation_time_ms": 20060.41,
+                "total_api_processing_time_ms": 20524.31
+            }
+        },
+        {
+            "run": 9,
+            "question": "How are embeddings stored in a vector database?",
+            "performance": {
+                "embedding_time_ms": 20.8,
+                "vector_search_time_ms": 3.59,
+                "reranking_time_ms": 409.73,
+                "total_retrieval_time_ms": 434.12,
+                "llm_generation_time_ms": 20247.03,
+                "total_api_processing_time_ms": 20681.6
+            }
+        },
+        {
+            "run": 10,
+            "question": "Explain the complete RAG workflow.",
+            "performance": {
+                "embedding_time_ms": 14.8,
+                "vector_search_time_ms": 4.25,
+                "reranking_time_ms": 380.99,
+                "total_retrieval_time_ms": 400.04,
+                "llm_generation_time_ms": 33231.24,
+                "total_api_processing_time_ms": 33631.81
+            }
+        }
+    ],
+    "failures": []
+}

@@ -1,0 +1,166 @@
+{
+    "summary": {
+        "total_tests": 10,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "pass_rate": 100.0,
+        "average_latency_seconds": 20.36,
+        "average_semantic_similarity": 0.8477
+    },
+    "results": [
+        {
+            "test_id": "RAG001",
+            "question": "What is Retrieval Augmented Generation?",
+            "answer": "Retrieval Augmented Generation (RAG) is a method that combines information retrieval with text generation. Instead of relying solely on the information stored in model parameters, a RAG application retrieves relevant passages from an external knowledge source and supplies them to the Large Language Model (LLM) as context. This approach allows the model to generate more accurate and relevant answers by leveraging external knowledge sources.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "retrieval",
+                "Large Language Model",
+                "external knowledge"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.9545,
+            "latency_seconds": 26.21,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG002",
+            "question": "What are the three types of machine learning?",
+            "answer": "According to the document, the three common types of machine learning listed are:\n\n1. Supervised learning: learns from labelled examples, such as predicting whether an email is spam.\n2. Unsupervised learning: finds structure in unlabelled data, such as grouping customers into segments.\n3. Reinforcement learning: learns actions through rewards and penalties while interacting with an environment.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "supervised",
+                "unsupervised",
+                "reinforcement"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.8532,
+            "latency_seconds": 21.64,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG003",
+            "question": "Name three vector database technologies mentioned in the document.",
+            "answer": "According to the document, three vector search technologies are mentioned:\n\n1. ChromaDB\n2. FAISS\n3. Qdrant",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "ChromaDB",
+                "FAISS",
+                "Qdrant"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.8091,
+            "latency_seconds": 16.41,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG004",
+            "question": "What is the purpose of chunking in a RAG system?",
+            "answer": "In a RAG (Retrieval-Augmented Generation) system, chunking is a process that divides long documents into smaller passages to retrieve relevant information without sending the entire document to the LLM (Large Language Model). This is done to improve retrieval quality by reducing the amount of data that needs to be processed.\n\nChunking affects retrieval quality, as very small chunks may lose context, while very large chunks may contain unrelated information. The optimal chunk size and overlap are crucial in determining the quality of the retrieval results. The document suggests starting with a chunk size of 800 characters and an overlap of 150 characters, but emphasizes that the best configuration should be selected by evaluating representative questions and retrieval results.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "chunks",
+                "documents",
+                "retrieval"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.7543,
+            "latency_seconds": 22.11,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG005",
+            "question": "What are embeddings in a RAG system?",
+            "answer": "In a Retrieval-Augmented Generation (RAG) system, an embedding is a numerical representation of text or another data item. This numerical representation allows for the comparison of similar meanings by locating nearby vectors in an embedding space.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "vectors",
+                "numerical",
+                "meaning"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.8499,
+            "latency_seconds": 17.69,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG006",
+            "question": "What evaluation metrics are used to evaluate a RAG system?",
+            "answer": "According to the document, a RAG system is evaluated using the following metrics:\n\n1. Recall@k: measures whether a relevant passage appears among the top k retrieved results.\n2. Mean Reciprocal Rank (MRR): rewards systems that rank the first relevant result near the top.\n3. Faithfulness: measures whether the answer is supported by the retrieved context.\n4. Answer relevance: measures whether the response addresses the user's question.\n\nThese metrics are used to evaluate both the retrieval quality and the answer quality of the RAG system.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "Recall@k",
+                "MRR",
+                "faithfulness",
+                "answer relevance"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.9146,
+            "latency_seconds": 22.87,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG007",
+            "question": "Which technologies are mentioned for building a production RAG system?",
+            "answer": "According to the document, the following technologies are mentioned for building a production RAG system:\n\n1. FastAPI\n2. Redis\n3. Docker\n4. GitHub Actions\n5. Langfuse or LangSmith\n6. ChromaDB, FAISS, and Qdrant (vector search technologies)\n\nThese technologies are listed as useful production components in the document.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "FastAPI",
+                "Redis",
+                "Docker",
+                "GitHub Actions"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.7242,
+            "latency_seconds": 19.85,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG008",
+            "question": "What should a RAG system do when it does not have sufficient evidence to answer a question?",
+            "answer": "According to the document, when a RAG system does not have sufficient evidence to answer a question, it should return an appropriate refusal.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "does not have sufficient evidence",
+                "appropriate refusal"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.8546,
+            "latency_seconds": 16.35,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG009",
+            "question": "What is the purpose of a vector database in a RAG system?",
+            "answer": "In a RAG (Retrieval-Augmented Generation) system, a vector database is used to store and manage the vector embeddings of text passages. These embeddings are numerical representations of the text data, which are used to facilitate similarity searches and retrieve relevant passages from the database. The purpose of a vector database in a RAG system is to enable efficient and effective retrieval of relevant context for the LLM (Large Language Model) to generate answers. By storing and querying vector embeddings, the RAG system can quickly identify and retrieve the most relevant passages to support the LLM's generation of answers.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "embeddings",
+                "store",
+                "retrieval"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.8107,
+            "latency_seconds": 21.45,
+            "status": "PASS"
+        },
+        {
+            "test_id": "RAG010",
+            "question": "What are the main components of a basic RAG workflow?",
+            "answer": "According to the document, a basic RAG workflow consists of the following eight steps:\n\n1. Load source documents such as PDFs, web pages, or text files.\n2. Extract and clean the text while preserving useful metadata.\n3. Split the text into overlapping chunks.\n4. Convert chunks into vector embeddings.\n5. Store embeddings and metadata in a vector database.\n6. Convert a user's question into an embedding and retrieve relevant chunks.\n7. Place retrieved context into a prompt and ask the LLM to answer.\n8. Return the answer with source information and an appropriate refusal when evidence is insufficient.",
+            "keyword_score": 100.0,
+            "matched_keywords": [
+                "documents",
+                "chunks",
+                "embeddings",
+                "retrieve relevant chunks",
+                "LLM"
+            ],
+            "missing_keywords": [],
+            "semantic_similarity": 0.9514,
+            "latency_seconds": 19.06,
+            "status": "PASS"
+        }
+    ]
+}
