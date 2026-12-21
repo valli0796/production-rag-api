@@ -33,7 +33,9 @@ tags_metadata = [
     },
     {
         "name": "Model",
-        "description": "Check the local LLM and generate text."
+        "description": (
+            "Check configured LLM availability and generate text."
+        )
     },
     {
         "name": "Document Management",
@@ -64,7 +66,7 @@ A Retrieval Augmented Generation API built using:
 - **ChromaDB** – Vector database
 - **Sentence Transformers** – Text embeddings
 - **CrossEncoder** – Document reranking
-- **Ollama** – Local LLM inference
+- **Ollama / Groq** – Language model inference
 - **Redis** – Response caching and rate limiting
 
 ### Main workflow
@@ -74,7 +76,7 @@ A Retrieval Augmented Generation API built using:
 3. Generate embeddings and store them in ChromaDB.
 4. Retrieve relevant chunks for a question.
 5. Rerank the retrieved chunks.
-6. Generate an answer using the local language model.
+6. Generate an answer using the configured language model.
 7. Cache successful answers using Redis.
 
 Use the endpoints below to interact with the API.
@@ -235,7 +237,9 @@ async def health_check():
     "/metrics",
     tags=["System"],
     summary="API performance metrics",
-    description="Get request counts, response times, status codes and uptime."
+    description=(
+        "Get request counts, response times, status codes and uptime."
+    )
 )
 async def api_metrics():
     return {
@@ -249,7 +253,8 @@ async def api_metrics():
     tags=["Model"],
     summary="Check LLM availability",
     description=(
-        "Check the connection to Ollama and list available models."
+        "Check the configured Groq or Ollama provider "
+        "and list available models."
     ),
     responses={
         503: {"description": "Model service is unavailable."}
@@ -257,22 +262,68 @@ async def api_metrics():
 )
 async def model_status():
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            response = await client.get(
+        if settings.LLM_PROVIDER.lower() == "groq":
+            if not settings.GROQ_API_KEY:
+                raise RuntimeError(
+                    "Groq API key is not configured"
+                )
+
+            url = (
+                "https://api.groq.com/openai/v1/models"
+            )
+
+            headers = {
+                "Authorization": (
+                    f"Bearer {settings.GROQ_API_KEY}"
+                )
+            }
+
+            async with httpx.AsyncClient(
+                timeout=15.0
+            ) as client:
+                response = await client.get(
+                    url,
+                    headers=headers
+                )
+
+                response.raise_for_status()
+
+            models = response.json().get("data", [])
+
+            return {
+                "status": "connected",
+                "provider": "groq",
+                "model": settings.GROQ_MODEL,
+                "available_models": [
+                    model.get("id") for model in models
+                ]
+            }
+
+        if settings.LLM_PROVIDER.lower() == "ollama":
+            url = (
                 f"{settings.OLLAMA_BASE_URL}/api/tags"
             )
 
-            response.raise_for_status()
+            async with httpx.AsyncClient(
+                timeout=10.0
+            ) as client:
+                response = await client.get(url)
+                response.raise_for_status()
 
-        models = response.json().get("models", [])
+            models = response.json().get("models", [])
 
-        return {
-            "status": "connected",
-            "model": settings.OLLAMA_MODEL,
-            "available_models": [
-                model.get("name") for model in models
-            ]
-        }
+            return {
+                "status": "connected",
+                "provider": "ollama",
+                "model": settings.OLLAMA_MODEL,
+                "available_models": [
+                    model.get("name") for model in models
+                ]
+            }
+
+        raise ValueError(
+            f"Unsupported LLM provider: {settings.LLM_PROVIDER}"
+        )
 
     except Exception as error:
         logger.exception(
@@ -290,8 +341,8 @@ async def model_status():
     tags=["Model"],
     summary="Generate text",
     description=(
-        "Generate a response directly from the configured "
-        "Ollama language model."
+        "Generate a response using the configured "
+        "Groq or Ollama language model."
     )
 )
 async def generate_text(request: GenerateRequest):
@@ -304,7 +355,9 @@ async def generate_text(request: GenerateRequest):
         }
 
     except Exception as error:
-        logger.exception(f"Generation failed: {error}")
+        logger.exception(
+            f"Generation failed: {error}"
+        )
 
         raise HTTPException(
             status_code=500,
@@ -332,9 +385,12 @@ Upload a PDF document for RAG processing.
     }
 )
 async def ingest_document(file: UploadFile = File(...)):
-    MAX_FILE_SIZE = 10 * 1024 * 1024
+    max_file_size = 10 * 1024 * 1024
 
-    if not file.filename or not file.filename.lower().endswith(".pdf"):
+    if (
+        not file.filename
+        or not file.filename.lower().endswith(".pdf")
+    ):
         raise HTTPException(
             status_code=400,
             detail="Only PDF files are supported"
@@ -343,7 +399,7 @@ async def ingest_document(file: UploadFile = File(...)):
     temp_path = None
 
     try:
-        file_content = await file.read(MAX_FILE_SIZE + 1)
+        file_content = await file.read(max_file_size + 1)
 
         if not file_content:
             raise HTTPException(
@@ -351,7 +407,7 @@ async def ingest_document(file: UploadFile = File(...)):
                 detail="Uploaded PDF is empty"
             )
 
-        if len(file_content) > MAX_FILE_SIZE:
+        if len(file_content) > max_file_size:
             raise HTTPException(
                 status_code=413,
                 detail="PDF file size cannot exceed 10 MB"
@@ -431,7 +487,9 @@ async def retrieve(request: RetrieveRequest):
         }
 
     except Exception as error:
-        logger.exception(f"Retrieval failed: {error}")
+        logger.exception(
+            f"Retrieval failed: {error}"
+        )
 
         raise HTTPException(
             status_code=500,
@@ -450,7 +508,7 @@ The API:
 1. Checks Redis for a cached answer.
 2. Retrieves relevant chunks from ChromaDB.
 3. Reranks the retrieved chunks.
-4. Generates an answer using Ollama.
+4. Generates an answer using the configured language model.
 5. Stores successful answers in Redis.
 
 Rate limit: 10 requests per IP address per 60-second window.
