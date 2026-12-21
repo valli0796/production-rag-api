@@ -261,8 +261,14 @@ async def api_metrics():
     }
 )
 async def model_status():
+    provider = settings.LLM_PROVIDER.strip().lower()
+
+    logger.info(
+        f"Active LLM provider: {provider}"
+    )
+
     try:
-        if settings.LLM_PROVIDER.lower() == "groq":
+        if provider == "groq":
             if not settings.GROQ_API_KEY:
                 raise RuntimeError(
                     "Groq API key is not configured"
@@ -299,7 +305,7 @@ async def model_status():
                 ]
             }
 
-        if settings.LLM_PROVIDER.lower() == "ollama":
+        elif provider == "ollama":
             url = (
                 f"{settings.OLLAMA_BASE_URL}/api/tags"
             )
@@ -321,13 +327,15 @@ async def model_status():
                 ]
             }
 
-        raise ValueError(
-            f"Unsupported LLM provider: {settings.LLM_PROVIDER}"
-        )
+        else:
+            raise ValueError(
+                f"Unsupported LLM provider: {provider}"
+            )
 
     except Exception as error:
         logger.exception(
-            f"Model service check failed: {error}"
+            f"Model service check failed | "
+            f"Provider: {provider} | Error: {error}"
         )
 
         raise HTTPException(
